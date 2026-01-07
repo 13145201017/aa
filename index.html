@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        .jz {
+            text-align: center;
+            width: 200ww;
+            height: 600px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #ff7c9f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease; /* 全局过渡效果 */
+        }
+
+        .center-top {
+            width: 80vw;
+            height: 80vh;
+            background: #fff5f7;
+            display: flex;
+            flex-direction: column;
+            font-size: 24px;
+            margin: 0 auto;
+            transform: translateY(0);
+            animation: fadeIn 0.8s ease-out; /* 页面加载动画 */
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .inner-top-bar {
+            width: 100%;
+            height: 60px;
+            background: #ff7c9f;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+            font-size: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 顶部栏装饰动画 */
+        .inner-top-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            100% {
+                left: 100%;
+            }
+        }
+
+        .time-weather-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: calc(100%-60px);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #ffffff;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer:hover {
+            color: #ff5e83;
+            transform: translateX(-50%) scale(1.1);
+            opacity: 1;
+        }
+
+        .img-slider {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(255, 124, 159, 0.2);
+        }
+
+        .slider-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 300%;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: myimg 10s linear infinite;
+        }
+
+        @keyframes myimg {
+            0%, 5% { left: 0px; }
+            30%, 35% { left: -100%; }
+            65%, 70% { left: -200%; }
+            95%, 100% { left: 0px; }
+        }
+
+        .slider-item {
+            width: 100%;
+            height: 200px;
+            flex-shrink: 0;
+            opacity: 0.9;
+            transition: opacity 0.5s ease;
+        }
+
+        .slider-item:hover {
+            opacity: 1;
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .slider-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-section {
+            width: 100%;
+            border: 2px solid #e6c8a3;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #fff9f5;
+            border-radius: 6px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .news-section:hover {
+            box-shadow: 0 4px 12px rgba(230, 200, 163, 0.3);
+        }
+
+        .news-banner {
+            font-size: 22px;
+            font-weight: bold;
+            color: #8b5a2b;
+            border-bottom: 2px dashed #e6c8a3;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .news-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #d2691e;
+            transition: width 0.5s ease;
+        }
+
+        .news-section:hover .news-banner::after {
+            width: 100%;
+        }
+
+        .news-content {
+            display: flex;
+            gap: 20px;
+        }
+
+        .news-title-list {
+            width: 25%;
+        }
+
+        .news-title-list li {
+            margin-left: 60px;
+            list-style: decimal;
+            line-height: 65px;
+            color: #5a3921;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 10px;
+        }
+
+        .news-title-list li::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 50%;
+            width: 0;
+            height: 2px;
+            background-color: #d2691e;
+            transition: width 0.3s ease;
+        }
+
+        .news-title-list li:hover {
+            color: #d2691e;
+            transform: translateX(5px);
+        }
+
+        .news-title-list li:hover::before {
+            width: 8px;
+        }
+
+        .news-img-text {
+            width: 75%;
+            display: grid;
+            display: flex;
+            flex-direction: column;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .news-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e6c8a3;
+            padding: 6px;
+            background-color: #fff;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .news-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 3px 8px rgba(230, 200, 163, 0.2);
+            border-color: #d2691e;
+        }
+
+        .news-card img {
+            width: 70px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .news-card p {
+            margin: 0;
+            font-size: 13px;
+            color: #5a3921;
+            transition: color 0.3s ease;
+        }
+
+        .news-card:hover p {
+            color: #d2691e;
+        }
+
+        /* 天气和时间加载动画 */
+        #current-weather, #current-time {
+            display: inline-block;
+            min-width: 120px;
+        }
+
+        .loading-pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.6; }
+            50% { opacity: 1; }
+            100% { opacity: 0.6; }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="https://beian.miit.gov.cn/" target="_blank" class="footer">蜀ICP备385461号-©️</a>
+    <div class="parent">
+        <div class="center-top">
+            <div class="inner-top-bar">
+                <div class="time-weather-box">
+                    <span>今天：</span>
+                    <span id="current-time"></span>
+                    <span id="current-weather" class="loading-pulse">加载天气中...</span>
+                </div>
+            </div>
+            <div class="img-slider">
+                <div class="slider-wrapper">
+                    <div class="slider-item"><img src="图1.png" alt="图片1"></div>
+                    <div class="slider-item"><img src="图2_2.png" alt="图片2"></div>
+                    <div class="slider-item"><img src="图3.png" alt="图片3"></div>
+                </div>
+            </div>
+            <div class="news-section">
+                <div class="news-banner">甜品站本周新鲜事</div>
+                <div class="news-content">
+                    <ul class="news-title-list">
+                        <li>限定新品上架</li>
+                        <li>会员积分兑换</li>
+                        <li>周边商品上新</li>
+                    </ul>
+                    <div class="news-img-text">
+                        <div class="news-card">
+                            <img src="图4.png" alt="新品1">
+                            <p>栗子蒙布朗：绵密栗泥+酥脆塔底，限7天</p>
+                        </div>
+                        <div class="news-card">
+                            <img src="图5.png" alt="活动1">
+                            <p>500积分兑：招牌焦糖布丁1份</p>
+                        </div>
+                        <div class="news-card">
+                            <img src="图6.png" alt="试吃1">
+                            <p>周三15:00：新品雪媚娘试吃，需报名</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <script>
+                function updateTime() {
+                    const now = new Date();
+                    const year = now.getFullYear();
+                    const month = String(now.getMonth() + 1).padStart(2, '0');
+                    const day = String(now.getDate()).padStart(2, '0');
+                    const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
+                    const week = weekDays[now.getDay()];
+                    const timeStr = `${year}年${month}月${day}日 星期${week}`;
+                    
+                    // 时间更新动画
+                    const timeElement = document.getElementById('current-time');
+                    timeElement.style.opacity = '0';
+                    setTimeout(() => {
+                        timeElement.textContent = timeStr;
+                        timeElement.style.opacity = '1';
+                    }, 300);
+                }
+                updateTime();
+                setInterval(updateTime, 86400000);
+
+                async function getWeather() {
+                    const appid = '你的APPID';
+                    const appsecret = '你的APPSECRET';
+                    const weatherElement = document.getElementById('current-weather');
+                    
+                    try {
+                        const response = await fetch(`https://tianqiapi.com/free/day?appid=${appid}&appsecret=${appsecret}&ip=1`);
+                        const data = await response.json();
+                        
+                        if (data && data.city && data.wea && data.tem) {
+                            // 天气更新动画
+                            weatherElement.classList.remove('loading-pulse');
+                            weatherElement.style.opacity = '0';
+                            setTimeout(() => {
+                                weatherElement.textContent = `${data.city}：${data.wea} ${data.tem}℃`;
+                                weatherElement.style.opacity = '1';
+                            }, 300);
+                        } else {
+                            weatherElement.textContent = '获取天气失败';
+                            weatherElement.classList.remove('loading-pulse');
+                        }
+                    } catch (error) {
+                        console.error('天气接口请求失败：', error);
+                        weatherElement.textContent = '获取天气失败';
+                        weatherElement.classList.remove('loading-pulse');
+                    }
+                }
+                getWeather();
+                setInterval(getWeather, 3600000);
+            </script>
+</body>
+
+</html>
